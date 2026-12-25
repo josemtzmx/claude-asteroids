@@ -142,9 +142,9 @@ const POWERUP_TTL     = 10;    // segundos en pantalla antes de desaparecer
 const POWERUP_COLOR   = '#ffe600';
 
 // ── Ráfaga (constantes) ───────────────────────────────────────────────────────
-const BURST_SHOTS    = 3;     // disparos por pulsación
+const BURST_SHOTS    = 10;    // disparos por pulsación
 const BURST_INTERVAL = 0.07;  // segundos entre disparos de la ráfaga
-const BURST_COOLDOWN = 0.35;  // segundos entre inicios de ráfaga
+const BURST_COOLDOWN = BURST_SHOTS * BURST_INTERVAL + 0.15;  // entre inicios: ráfaga completa + pausa
 
 // ── Ship ──────────────────────────────────────────────────────────────────────
 class Ship {

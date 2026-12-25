@@ -46,6 +46,6 @@ Luego visita `http://localhost:3000`.
 
 - 3 vidas con invencibilidad temporal al reaparecer (parpadeo)
 - Asteroides se parten en fragmentos más pequeños al ser destruidos
-- Disparo en ráfaga: cada pulsación lanza 3 disparos seguidos
+- Disparo en ráfaga: cada pulsación lanza 10 disparos seguidos
 - Power-up **Disparo Triple**: cada disparo lanza 3 balas en abanico durante 5 segundos; aparece al menos una vez por nivel al destruir asteroides
 - Partículas de explosión al destruir asteroides
