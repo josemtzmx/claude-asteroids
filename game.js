@@ -62,6 +62,15 @@ const RADII  = [0, 16, 30, 50];   // por tamaño 1, 2, 3
 const SPEEDS = [0, 85, 55, 32];   // velocidad base por tamaño
 const POINTS = [0, 100, 50, 20];  // puntos por tamaño
 
+// Siluetas fijas para asteroides grandes, en coordenadas relativas al radio
+const LARGE_SHAPES = [
+  [
+    [-0.05, -0.98], [ 0.50, -0.81], [ 0.39, -0.20], [ 0.97, -0.02], [ 0.80, 0.60],
+    [ 0.30,  0.58], [ 0.05,  0.98], [-0.64,  0.63], [-0.97,  0.04], [-0.81, -0.58],
+  ],
+];
+const LARGE_SHAPE_CHANCE = 0.35;  // probabilidad de usar una silueta fija
+
 class Asteroid {
   constructor(x, y, size = 3) {
     this.x    = x;
@@ -76,6 +85,13 @@ class Asteroid {
     this.vy = Math.sin(angle) * speed;
     this.rotSpeed = rand(-1.2, 1.2);
     this.rot = rand(0, Math.PI * 2);
+
+    // Los grandes pueden usar una silueta fija
+    if (size === 3 && Math.random() < LARGE_SHAPE_CHANCE) {
+      const shape = LARGE_SHAPES[randInt(0, LARGE_SHAPES.length - 1)];
+      this.verts = shape.map(([x, y]) => [x * this.radius, y * this.radius]);
+      return;
+    }
 
     // Polígono irregular
     const n = randInt(8, 13);
