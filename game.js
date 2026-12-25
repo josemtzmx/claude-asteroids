@@ -141,6 +141,11 @@ const POWERUP_CHANCE  = 0.08;  // probabilidad extra por asteroide destruido
 const POWERUP_TTL     = 10;    // segundos en pantalla antes de desaparecer
 const POWERUP_COLOR   = '#ffe600';
 
+// ── Ráfaga (constantes) ───────────────────────────────────────────────────────
+const BURST_SHOTS    = 3;     // disparos por pulsación
+const BURST_INTERVAL = 0.07;  // segundos entre disparos de la ráfaga
+const BURST_COOLDOWN = 0.35;  // segundos entre inicios de ráfaga
+
 // ── Ship ──────────────────────────────────────────────────────────────────────
 class Ship {
   constructor() { this.reset(); }
@@ -155,6 +160,8 @@ class Ship {
     this.thrusting     = false;
     this.invincible    = 3;
     this.shootCooldown = 0;
+    this.burstLeft     = 0;
+    this.burstTimer    = 0;
     this.tripleTimer   = 0;
     this.dead          = false;
   }
@@ -184,9 +191,21 @@ class Ship {
     this.y = wrap(this.y + this.vy * dt, H);
   }
 
+  // Inicia una ráfaga; las balas salen en updateBurst()
   tryShoot() {
-    if (this.shootCooldown > 0 || this.dead) return [];
-    this.shootCooldown = 0.2;
+    if (this.shootCooldown > 0 || this.dead) return;
+    this.shootCooldown = BURST_COOLDOWN;
+    this.burstLeft     = BURST_SHOTS;
+    this.burstTimer    = 0;
+  }
+
+  // Devuelve las balas que toca disparar en este frame
+  updateBurst(dt) {
+    if (this.burstLeft <= 0 || this.dead) return [];
+    this.burstTimer -= dt;
+    if (this.burstTimer > 0) return [];
+    this.burstTimer += BURST_INTERVAL;
+    this.burstLeft--;
     const NOSE = 21;
     const ox = this.x + Math.cos(this.angle) * NOSE;
     const oy = this.y + Math.sin(this.angle) * NOSE;
@@ -407,9 +426,8 @@ function update(dt) {
   }
 
   // Disparar
-  if (pressed('Space')) {
-    bullets.push(...ship.tryShoot());
-  }
+  if (pressed('Space')) ship.tryShoot();
+  bullets.push(...ship.updateBurst(dt));
 
   ship.update(dt);
   bullets.forEach(b => b.update(dt));

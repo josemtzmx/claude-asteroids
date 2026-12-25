@@ -32,7 +32,7 @@ Luego visita `http://localhost:3000`.
 | --------- | ---------- |
 | `←` `→`   | Rotar nave |
 | `↑`       | Propulsar  |
-| `Espacio` | Disparar   |
+| `Espacio` | Disparar ráfaga |
 
 ## Puntuación
 
@@ -46,5 +46,6 @@ Luego visita `http://localhost:3000`.
 
 - 3 vidas con invencibilidad temporal al reaparecer (parpadeo)
 - Asteroides se parten en fragmentos más pequeños al ser destruidos
-- Power-up **Disparo Triple**: 3 balas en abanico durante 5 segundos; aparece al menos una vez por nivel al destruir asteroides
+- Disparo en ráfaga: cada pulsación lanza 3 disparos seguidos
+- Power-up **Disparo Triple**: cada disparo lanza 3 balas en abanico durante 5 segundos; aparece al menos una vez por nivel al destruir asteroides
 - Partículas de explosión al destruir asteroides
